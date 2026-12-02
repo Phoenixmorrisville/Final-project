@@ -6,7 +6,6 @@ using TMPro;
 public class CarHUD : MonoBehaviour
 {
     public CarController car;
-    public Rigidbody carRigidbody;
 
     [Header("Speedometer")]
     public TextMeshProUGUI speedText;
@@ -16,23 +15,29 @@ public class CarHUD : MonoBehaviour
     public TextMeshProUGUI obstacleText;
     public GameObject brakeIndicator;
 
+    // Connect the HUD to the selected car.
+    public void SetCar(CarController selectedCar)
+    {
+        car = selectedCar;
+    }
+
     void Update()
     {
-        if (car == null || carRigidbody == null)
+        // Don't update until the car has spawned.
+        if (car == null)
             return;
 
-        // Convert the car's speed from m/s to MPH.
-        float speedMPH =
-            carRigidbody.linearVelocity.magnitude * 2.23694f;
+        // CarController already measures speed in MPH.
+        float speedMPH = car.currentSpeed;
 
-        // Display current speed in MPH.
+        // Update speedometer.
         if (speedText != null)
         {
             speedText.text =
                 Mathf.RoundToInt(speedMPH) + " MPH";
         }
 
-        // Fill the speed bar based on the MPH top speed.
+        // Update speed bar.
         if (speedBar != null)
         {
             speedBar.fillAmount = Mathf.Clamp01(
@@ -47,7 +52,7 @@ public class CarHUD : MonoBehaviour
                 "Obstacles Hit: " + car.obstacleHits;
         }
 
-        // Show brake indicator when braking.
+        // Show brake indicator.
         if (brakeIndicator != null)
         {
             brakeIndicator.SetActive(car.isBraking);

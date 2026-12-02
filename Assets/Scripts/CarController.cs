@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class CarController : MonoBehaviour
 {
@@ -11,7 +12,10 @@ public class CarController : MonoBehaviour
     public float currentSpeed = 0f;
     private float previousSpeed = 0f;
     public int obstacleHits = 0;
-    public float torqueReductionRange = 10f;
+    //public float torqueReductionRange = 10f;
+    public float torqueReductionPercent = 0.5f;
+    public float limiterPredictionTime = 0.15f;
+    private float previousForwardSpeed = 0f;
     Vector2 movement;
     //Turning
     public float steeringSpeed = 60f;
@@ -119,42 +123,54 @@ public class CarController : MonoBehaviour
         rearRightWheel.brakeTorque = brake;
 
         // Gradually reduce torque near top speed.
+
+
+        // Measure acceleration in MPH per second.
+        float acceleration = (
+            forwardSpeedMPH - previousForwardSpeed
+        ) / Time.fixedDeltaTime;
+
+        previousForwardSpeed = forwardSpeedMPH;
+
+        // Predict how quickly we're approaching top speed.
+        // Only predict additional forward acceleration.
+        float predictedSpeed = forwardSpeedMPH +
+            Mathf.Max(0f, acceleration) * limiterPredictionTime;
+
         float reductionRange = Mathf.Max(
-            torqueReductionRange, 0.01f
+            topSpeed * torqueReductionPercent,
+            0.01f
         );
 
         if (!isBraking)
         {
-            if (verticalInput > 0f &&
-                forwardSpeedMPH < topSpeed)
+            if (verticalInput > 0f && forwardSpeedMPH < topSpeed)
             {
-                float speedRemaining =
-                    topSpeed - forwardSpeedMPH;
+                float speedRemaining = topSpeed - predictedSpeed;
 
-                float torqueMultiplier = Mathf.Clamp01(
+                float multiplier = Mathf.Clamp01(
                     speedRemaining / reductionRange
                 );
 
-                motorTorque =
-                    verticalInput * force * torqueMultiplier;
+                motorTorque = verticalInput * force * multiplier;
             }
             else if (verticalInput < 0f &&
                      forwardSpeedMPH > -topSpeed)
             {
-                float speedRemaining =
-                    topSpeed + forwardSpeedMPH;
+                float speedRemaining = topSpeed + forwardSpeedMPH;
 
-                float torqueMultiplier = Mathf.Clamp01(
+                float multiplier = Mathf.Clamp01(
                     speedRemaining / reductionRange
                 );
 
-                motorTorque =
-                    verticalInput * force * torqueMultiplier;
+                motorTorque = verticalInput * force * multiplier;
             }
         }
 
 
-        
+
+
+
 
         rearLeftWheel.motorTorque = motorTorque;
         rearRightWheel.motorTorque = motorTorque;
