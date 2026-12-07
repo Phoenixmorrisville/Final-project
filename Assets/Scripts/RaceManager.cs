@@ -12,6 +12,9 @@ public class RaceManager : MonoBehaviour
     [Header("Racing HUD")]
     public CarHUD carHUD;
 
+    [Header("Race Progress")]
+    public RaceProgress raceProgress;
+
     //[Header("Race Camera")]
     //public RaceCameraFollow raceCamera;
 
@@ -50,6 +53,10 @@ public class RaceManager : MonoBehaviour
             spawnPoint.position,
             spawnPoint.rotation
         );
+        if (raceProgress != null)
+        {
+            raceProgress.StartRace(activeCar);
+        }
 
         // Get the spawned car's controller.
         CarController controller =
