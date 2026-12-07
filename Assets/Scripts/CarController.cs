@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 
 public class CarController : MonoBehaviour
 {
+
     // Speed settings - editable in the Unity Inspector
     public float moveSpeed = 0f;
     public float force = 500f;
@@ -82,7 +83,7 @@ public class CarController : MonoBehaviour
         MoveVehicle();
         TurnVehicle();
     }
-
+    public float ThrottleInput => movement.y;
     void MoveVehicle()
     {
         //currentSpeed = rb.linearVelocity.magnitude;
