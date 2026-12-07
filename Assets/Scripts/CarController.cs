@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -33,6 +34,14 @@ public class CarController : MonoBehaviour
     public InputActionReference brakeAction;
 
 
+    //Resetting
+    public float resetHoldTime = 2f;
+    public float resetProgress = 0f;
+    public float resetHeight = 1.5f;
+
+    private bool hasReset = false;
+    private Transform resetPoint;
+
     //Wheel colliders
     public WheelCollider frontLeftWheel;
     public WheelCollider frontRightWheel;
@@ -66,17 +75,44 @@ public class CarController : MonoBehaviour
         //rb.mass = 1200f;
         rb.useGravity = true;
 
+
+        rb.centerOfMass = new Vector3(0f, -0.4f, 0f);
         //rb.AddForce(Vector3.right * force, ForceMode.Force);
         //rb.AddForce(Vector3.right * force, ForceMode.Impulse);
     }
 
     // Update is called once per frame
+
     void Update()
     {
         UpdateWheelVisuals();
 
-        isBraking = brakeAction.action.IsPressed();
+        if (brakeAction != null && brakeAction.action != null)
+        {
+            isBraking = brakeAction.action.IsPressed();
+        }
+
+        if (Keyboard.current != null && Keyboard.current.rKey.isPressed)
+        {
+            if (!hasReset)
+            {
+                resetProgress += Time.deltaTime;
+
+                if (resetProgress >= resetHoldTime)
+                {
+                    ResetCar();
+                    hasReset = true;
+                    resetProgress = resetHoldTime;
+                }
+            }
+        }
+        else
+        {
+            resetProgress = 0f;
+            hasReset = false;
+        }
     }
+
 
     void FixedUpdate()
     {
@@ -196,6 +232,54 @@ public class CarController : MonoBehaviour
         }
         previousSpeed = currentSpeed;
     }
+
+    public void SetResetPoint(Transform newResetPoint)
+    {
+        resetPoint = newResetPoint;
+    }
+
+
+    void ResetCar()
+    {
+        if (resetPoint == null)
+        {
+            Debug.LogWarning("No reset point assigned!");
+            return;
+        }
+
+        // Stop movement and spinning.
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        // Move to the last checkpoint or starting line.
+        rb.position = resetPoint.position
+                    + Vector3.up * resetHeight;
+
+        // Face the same direction as the checkpoint.
+        Vector3 forward = Vector3.ProjectOnPlane(
+            resetPoint.forward,
+            Vector3.up
+        );
+
+        if (forward.sqrMagnitude < 0.001f)
+        {
+            forward = Vector3.forward;
+        }
+
+        rb.rotation = Quaternion.LookRotation(
+            forward.normalized,
+            Vector3.up
+        );
+
+        // Reset steering.
+        currentSteeringAngle = 0f;
+
+        frontLeftWheel.steerAngle = 0f;
+        frontRightWheel.steerAngle = 0f;
+
+        Debug.Log("Car returned to last checkpoint!");
+    }
+
 
     void TurnVehicle()
     {

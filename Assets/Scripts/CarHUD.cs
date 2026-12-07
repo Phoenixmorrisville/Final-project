@@ -14,6 +14,7 @@ public class CarHUD : MonoBehaviour
     [Header("Other UI")]
     public TextMeshProUGUI obstacleText;
     public GameObject brakeIndicator;
+    public Image resetBar;
 
     // Connect the HUD to the selected car.
     public void SetCar(CarController selectedCar)
@@ -57,5 +58,11 @@ public class CarHUD : MonoBehaviour
         {
             brakeIndicator.SetActive(car.isBraking);
         }
+        // Update speed bar.
+        if (resetBar != null)
+        {
+            resetBar.fillAmount = Mathf.Clamp01(car.resetProgress / Mathf.Max(car.resetHoldTime, 0.01f));
+        }
+        
     }
 }

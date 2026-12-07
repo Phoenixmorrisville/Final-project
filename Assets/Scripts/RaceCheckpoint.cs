@@ -22,8 +22,10 @@ public class RaceCheckpoint : MonoBehaviour
         {
             raceProgress.CrossCheckpoint(
                 checkpointIndex,
-                other
+                other,
+                transform
             );
         }
     }
 }
+

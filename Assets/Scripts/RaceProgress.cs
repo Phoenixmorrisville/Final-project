@@ -73,29 +73,45 @@ public class RaceProgress : MonoBehaviour
     }
 
     // Called by checkpoint trigger objects.
-    public void CrossCheckpoint(int checkpointIndex,
-                                Collider other)
+
+
+    public void CrossCheckpoint(
+        int checkpointIndex,
+        Collider other,
+        Transform checkpointTransform)
     {
+        // Make sure the correct player's car entered.
         if (!IsPlayersCar(other))
             return;
 
+        // Checkpoints must be completed in order.
         if (checkpointIndex != nextCheckpoint)
         {
             Debug.Log("Wrong checkpoint order!");
             return;
         }
 
+        // Complete the checkpoint.
         nextCheckpoint++;
 
         UpdateCheckpointUI();
+
+        // Save this checkpoint as the reset location.
+        CarController controller =
+            activeCar.GetComponent<CarController>();
+
+        if (controller != null && checkpointTransform != null)
+        {
+            controller.SetResetPoint(checkpointTransform);
+        }
 
         Debug.Log(
             "Checkpoint completed: " + nextCheckpoint
         );
     }
 
-    // Called by the finish-line trigger.
-    public void CrossFinishLine(Collider other)
+// Called by the finish-line trigger.
+public void CrossFinishLine(Collider other)
     {
         if (!IsPlayersCar(other))
             return;

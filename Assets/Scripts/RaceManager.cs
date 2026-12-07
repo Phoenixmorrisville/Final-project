@@ -60,6 +60,9 @@ public class RaceManager : MonoBehaviour
         {
             raceProgress.StartRace(activeCar);
         }
+        
+
+
 
         // Get the spawned car's controller.
         CarController controller =
@@ -80,11 +83,16 @@ public class RaceManager : MonoBehaviour
                 "HUD or CarController is missing!"
             );
         }
+        //checks controller exists before setting the reset point
+        if (controller != null)
+        {
+            controller.SetResetPoint(spawnPoint);
+        }
 
         // Connect camera to the spawned car.
         //if (raceCamera != null)
         //{
-            //raceCamera.target = activeCar.transform;
+        //raceCamera.target = activeCar.transform;
         //}
 
         Debug.Log(
