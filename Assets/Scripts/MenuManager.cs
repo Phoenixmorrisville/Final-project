@@ -12,6 +12,12 @@ public class MenuManager : MonoBehaviour
     void Start()
     {
         ShowMainMenu();
+
+        //don't worry about this its for clearing save data
+        //PlayerPrefs.DeleteAll();
+        //PlayerPrefs.Save();
+
+        //Debug.Log("All saved data deleted!");
     }
 
     public void ShowMainMenu()
