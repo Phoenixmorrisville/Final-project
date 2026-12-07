@@ -3365,6 +3365,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 217585660}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAgain
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Track2
+      objectReference: {fileID: 0}
     - target: {fileID: 5284279475944090332, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
       propertyPath: m_Name
       value: CarHUD
@@ -5139,6 +5155,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1213904670 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7371728767622807480, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+  m_PrefabInstance: {fileID: 787760610}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f0c029e1a8bb246813f3195a048571, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputDisplay
 --- !u!4 &1220496045 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 443328, guid: 72e0f34fa25621649ab63b1abedef4d9, type: 3}
@@ -6126,6 +6153,10 @@ PrefabInstance:
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 847166534}
+    - target: {fileID: 5577833362324436630, guid: ad07914af04868d4c966e9180ecf7945, type: 3}
+      propertyPath: inputDisplay
+      value: 
+      objectReference: {fileID: 1213904670}
     - target: {fileID: 5577833362324436630, guid: ad07914af04868d4c966e9180ecf7945, type: 3}
       propertyPath: raceProgress
       value: 

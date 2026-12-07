@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class RaceManager : MonoBehaviour
 {
+    [Header("Input Display")]
+    public InputDisplay inputDisplay;
+
     [Header("Available Cars")]
     public GameObject[] carPrefabs;
 
@@ -61,7 +64,11 @@ public class RaceManager : MonoBehaviour
         // Get the spawned car's controller.
         CarController controller =
             activeCar.GetComponent<CarController>();
-
+        //connects input display to the car
+        if (inputDisplay != null && controller != null)
+        {
+            inputDisplay.SetCar(controller);
+        }
         // Connect the HUD to this car.
         if (carHUD != null && controller != null)
         {

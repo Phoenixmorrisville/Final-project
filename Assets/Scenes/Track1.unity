@@ -2706,6 +2706,17 @@ Transform:
   - {fileID: 144952577}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &763949268 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7371728767622807480, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+  m_PrefabInstance: {fileID: 1579402241323225656}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f0c029e1a8bb246813f3195a048571, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputDisplay
 --- !u!1001 &765522413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8292,6 +8303,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 170910766}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAgain
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142003724158457604, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Track1
+      objectReference: {fileID: 0}
     - target: {fileID: 5284279475944090332, guid: 9b9d5db1cb9346e43bffd51abf36471b, type: 3}
       propertyPath: m_Name
       value: CarHUD
@@ -8401,6 +8428,10 @@ PrefabInstance:
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 1406182067}
+    - target: {fileID: 5577833362324436630, guid: ad07914af04868d4c966e9180ecf7945, type: 3}
+      propertyPath: inputDisplay
+      value: 
+      objectReference: {fileID: 763949268}
     - target: {fileID: 5577833362324436630, guid: ad07914af04868d4c966e9180ecf7945, type: 3}
       propertyPath: raceProgress
       value: 

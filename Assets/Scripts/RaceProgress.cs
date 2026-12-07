@@ -184,6 +184,14 @@ public class RaceProgress : MonoBehaviour
     {
         SceneManager.LoadScene("Start");
     }
+    public void PlayAgain(string trackName)
+    {
+        GameSelection.selectedTrack = trackName;
+
+        Debug.Log("Selected Track: " + trackName);
+
+        SceneManager.LoadScene(trackName);
+    }
     void UpdateTimerUI()
     {
         if (timerText != null)

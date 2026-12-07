@@ -83,6 +83,9 @@ public class CarController : MonoBehaviour
         MoveVehicle();
         TurnVehicle();
     }
+    //for images reaction
+    public Vector2 MovementInput => movement;
+    //for audio reaction
     public float ThrottleInput => movement.y;
     void MoveVehicle()
     {
